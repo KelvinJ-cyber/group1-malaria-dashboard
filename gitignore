@@ -1,7 +1,0 @@
-# PRIVATE survey data - never push
-*.csv
-!data/*.csv
-*.xlsx
-*.ipynb
-.venv/
-__pycache__/

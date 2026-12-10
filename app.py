@@ -15,7 +15,8 @@ NETS = ["Yes, every night", "Sometimes", "No", "I do not have a mosquito net"]
 WINDOWS = ["Yes", "No", "Not sure"]
 DRAIN = ["Good", "Fair", "Poor", "Not sure"]
 LECS = ["None", "1-2 lectures", "3-5 lectures", "6+ lectures", "Not sure"]
-BLUE, RED, GREY = "#1f4e79", "#c0392b", "#7f8c8d"
+TEAL, CORAL, GREY = "#0f766e", "#e4572e", "#b8c2cc"
+FONT = "Inter, Segoe UI, Arial, sans-serif"
 
 
 def pick(d, nets, wins, drains):
@@ -35,45 +36,65 @@ def pct_malaria(d, by):
 
 
 def style(fig, title, xt=None, yt=None):
-    fig.update_layout(title=title, template="plotly_white", margin=dict(t=50, b=40, l=40, r=10),
-                      xaxis_title=xt, yaxis_title=yt, showlegend=False)
+    fig.update_layout(title=dict(text=title, font=dict(size=15, color="#0f172a")), template="plotly_white",
+                      font=dict(family=FONT, color="#334155"), margin=dict(t=55, b=40, l=45, r=15),
+                      xaxis_title=xt, yaxis_title=yt, showlegend=False,
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    fig.update_yaxes(gridcolor="#e2e8f0")
+    fig.update_traces(textposition="outside", cliponaxis=False)
+    return fig
+
+
+def highlight(fig, values, top=True):
+    """Colour the highest bar coral and the rest teal, so the key message pops out."""
+    best = max(values) if top else None
+    fig.update_traces(marker_color=[CORAL if v == best else TEAL for v in values])
     return fig
 
 
 def bar_pct(t, by, order, title):
     t = t.set_index(by).reindex([o for o in order if o in set(t[by])]).reset_index()
-    fig = px.bar(t, x=by, y="pct", text=t["pct"].astype(str) + "% (n=" + t["total"].astype(str) + ")",
-                 color_discrete_sequence=[BLUE])
-    fig.update_yaxes(range=[0, 110])
+    fig = px.bar(t, x=by, y="pct", text=t["pct"].astype(str) + "% (n=" + t["total"].astype(str) + ")")
+    fig.update_yaxes(range=[0, 115])
+    highlight(fig, list(t["pct"]))
     return style(fig, title, None, "Students with malaria (%)")
 
 
-def kpi(label, value):
-    return html.Div([html.Div(value, className="kv"), html.Div(label, className="kl")], className="kpi")
+def kpi(label, value, tone="teal"):
+    return html.Div([html.Div(value, className="kv"), html.Div(label, className="kl")], className=f"kpi {tone}")
 
 
 def card(q, finding_id, graph_id):
-    return html.Div([html.H3(q), html.Div(id=finding_id, className="finding"), dcc.Graph(id=graph_id)], className="card")
+    num, text = q.split(". ", 1)
+    return html.Div([
+        html.Div([html.Span(num, className="badge"), html.H3(text)], className="chead"),
+        html.Div(id=finding_id, className="finding"),
+        dcc.Graph(id=graph_id, config={"displayModeBar": False}),
+    ], className="card")
 
 
 app.layout = html.Div([
-    html.H1("Malaria and Student Health at Veritas University"),
-    html.P("SEN 381 - Group 1 | Survey of 150 students | Use the filters to explore the answers"),
-    html.Div(id="kpis", className="kpirow"),
     html.Div([
-        html.Div([html.B("Mosquito net use"), dcc.Checklist(NETS, NETS, id="nets")], className="filt"),
-        html.Div([html.B("Window nets in room"), dcc.Checklist(WINDOWS, WINDOWS, id="wins", inline=True)], className="filt"),
-        html.Div([html.B("Drainage around hostel"), dcc.Checklist(DRAIN, DRAIN, id="drains", inline=True)], className="filt"),
-    ], className="filters"),
-    card("Q1. What proportion of students had malaria this session?", "f1", "g1"),
-    card("Q2. Is mosquito net use associated with malaria?", "f2", "g2"),
-    card("Q3. Does the hostel environment relate to malaria? (hostel and window nets)", "f3", "g3"),
-    dcc.Graph(id="g3b"),
-    card("Q4. Is poor drainage associated with malaria?", "f4", "g4"),
-    card("Q5. How many lectures do students miss because of malaria?", "f5", "g5"),
-    html.P("Data: primary survey, Veritas University. Group counts only; no personal data is published. "
-           "Associations do not prove cause.", className="foot"),
-], className="page")
+        html.Div([html.H2("Malaria and Student Health"),
+                  html.P("SEN 381 | Group 1 | Veritas University | 150 students surveyed")], className="side-title"),
+        html.Div("Filters", className="section"),
+        html.Div([html.Div("Mosquito net use", className="ft"), dcc.Checklist(NETS, NETS, id="nets")], className="filt"),
+        html.Div([html.Div("Window nets in room", className="ft"), dcc.Checklist(WINDOWS, WINDOWS, id="wins")], className="filt"),
+        html.Div([html.Div("Drainage around hostel", className="ft"), dcc.Checklist(DRAIN, DRAIN, id="drains")], className="filt"),
+        html.P("Group counts only. No personal data is published. Associations do not prove cause.", className="foot"),
+    ], className="sidebar"),
+    html.Div([
+        html.Div(id="kpis", className="kpirow"),
+        html.Div([
+            card("Q1. What proportion of students had malaria this session?", "f1", "g1"),
+            card("Q2. Is mosquito net use associated with malaria?", "f2", "g2"),
+            card("Q3. Does the hostel environment relate to malaria?", "f3", "g3"),
+            html.Div([html.Div("Malaria rate by hostel", className="chead"), dcc.Graph(id="g3b", config={"displayModeBar": False})], className="card"),
+            card("Q4. Is poor drainage associated with malaria?", "f4", "g4"),
+            card("Q5. How many lectures do students miss because of malaria?", "f5", "g5"),
+        ], className="grid"),
+    ], className="main"),
+], className="layout")
 
 
 @app.callback(
@@ -96,8 +117,9 @@ def update(nets, wins, drains):
     ov = pct_malaria(m.assign(All="All"), "All").iloc[0]
     # Q1
     cnt = m.groupby("Had_Malaria", as_index=False)["n"].sum()
-    g1 = px.bar(cnt, x="Had_Malaria", y="n", text="n", color_discrete_sequence=[BLUE],
+    g1 = px.bar(cnt, x="Had_Malaria", y="n", text="n", color_discrete_sequence=[TEAL],
                 category_orders={"Had_Malaria": ["Yes", "No", "Not sure"]})
+    g1.update_traces(marker_color=[{"Yes": CORAL, "No": TEAL}.get(v, GREY) for v in cnt["Had_Malaria"]])
     g1 = style(g1, "Had malaria this session?", None, "Students")
     f1 = f"{ov['pct']:.0f}% of students who gave a clear answer ({int(ov['Yes'])} of {int(ov['total'])}) had malaria at least once this session."
     # Q2
@@ -111,8 +133,11 @@ def update(nets, wins, drains):
     h["total"] = h["Yes"] + h["No"]; h["pct"] = (h["Yes"] / h["total"] * 100).round(1)
     h = h.reset_index().sort_values("pct")
     g3b = px.bar(h, x="pct", y="Hostel_Group", orientation="h", text=h["pct"].astype(str) + "% (n=" + h["total"].astype(str) + ")",
-                 color_discrete_sequence=[BLUE])
-    g3b = style(g3b, "Malaria rate by hostel (all students; not affected by filters)", "Students with malaria (%)", None)
+                 color_discrete_sequence=[TEAL])
+    highlight(g3b, list(h["pct"]))
+    g3b = style(g3b, "All students (not affected by filters)", "Students with malaria (%)", None)
+    g3b.update_layout(height=450, margin=dict(l=150))
+    g3b.update_xaxes(range=[0, 120])
     f3 = "Rooms without window nets show higher malaria rates; hostel rates differ, but most hostels have few respondents."
     # Q4
     t4 = pct_malaria(m, "Drainage")
@@ -121,16 +146,17 @@ def update(nets, wins, drains):
     # Q5
     lc = l.groupby("Lectures", as_index=False)["n"].sum()
     lc = lc.set_index("Lectures").reindex([x for x in LECS if x in set(lc["Lectures"])]).reset_index()
-    g5 = px.bar(lc, x="Lectures", y="n", text="n", color_discrete_sequence=[BLUE])
+    g5 = px.bar(lc, x="Lectures", y="n", text="n", color_discrete_sequence=[TEAL])
+    g5.update_traces(marker_color=[GREY if v in ("None", "Not sure") else TEAL for v in lc["Lectures"]])
     g5 = style(g5, "Lectures missed because of malaria", None, "Students")
     answered = lc[lc["Lectures"] != "Not sure"]["n"].sum()
     missed = lc[~lc["Lectures"].isin(["None", "Not sure"])]["n"].sum()
     f5 = f"{missed / answered * 100:.0f}% of students who answered ({int(missed)} of {int(answered)}) missed at least one lecture." if answered else ""
 
     poor = t4[t4["Drainage"] == "Poor"]
-    kpis = [kpi("Respondents (selected)", str(total)),
-            kpi("Had malaria", f"{ov['pct']:.0f}%"),
-            kpi("Malaria rate, poor drainage", f"{poor['pct'].iloc[0]:.0f}%" if len(poor) else "n/a"),
+    kpis = [kpi("Respondents (selected)", str(total), "teal"),
+            kpi("Had malaria", f"{ov['pct']:.0f}%", "coral"),
+            kpi("Malaria rate, poor drainage", f"{poor['pct'].iloc[0]:.0f}%" if len(poor) else "n/a", "coral"),
             kpi("Missed 1+ lectures", f"{missed / answered * 100:.0f}%" if answered else "n/a")]
     return kpis, f1, g1, f2, g2, f3, g3, g3b, f4, g4, f5, g5
 

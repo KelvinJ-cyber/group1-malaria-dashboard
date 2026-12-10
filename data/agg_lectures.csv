@@ -1,0 +1,76 @@
+Mosquito_Net,Window_Net,Drainage,Lectures,n
+I do not have a mosquito net,No,Fair,1-2 lectures,1
+I do not have a mosquito net,No,Fair,3-5 lectures,2
+I do not have a mosquito net,No,Fair,None,2
+I do not have a mosquito net,No,Good,6+ lectures,1
+I do not have a mosquito net,No,Poor,3-5 lectures,2
+I do not have a mosquito net,No,Poor,6+ lectures,1
+I do not have a mosquito net,Not sure,Fair,3-5 lectures,1
+I do not have a mosquito net,Not sure,Fair,None,3
+I do not have a mosquito net,Not sure,Good,1-2 lectures,1
+I do not have a mosquito net,Not sure,Not sure,None,1
+I do not have a mosquito net,Not sure,Poor,3-5 lectures,1
+I do not have a mosquito net,Yes,Fair,3-5 lectures,1
+I do not have a mosquito net,Yes,Fair,None,4
+I do not have a mosquito net,Yes,Good,6+ lectures,1
+I do not have a mosquito net,Yes,Poor,3-5 lectures,1
+No,No,Fair,1-2 lectures,2
+No,No,Fair,3-5 lectures,5
+No,No,Fair,6+ lectures,1
+No,No,Fair,None,3
+No,No,Good,1-2 lectures,2
+No,No,Good,None,2
+No,No,Not sure,None,1
+No,No,Not sure,Not sure,1
+No,No,Poor,1-2 lectures,1
+No,No,Poor,3-5 lectures,4
+No,No,Poor,None,1
+No,No,Poor,Not sure,2
+No,Not sure,Fair,1-2 lectures,1
+No,Not sure,Fair,3-5 lectures,1
+No,Not sure,Good,None,1
+No,Not sure,Not sure,1-2 lectures,1
+No,Not sure,Not sure,None,1
+No,Not sure,Poor,1-2 lectures,1
+No,Not sure,Poor,None,1
+No,Yes,Fair,1-2 lectures,8
+No,Yes,Fair,3-5 lectures,4
+No,Yes,Fair,None,8
+No,Yes,Good,1-2 lectures,4
+No,Yes,Good,3-5 lectures,4
+No,Yes,Good,6+ lectures,1
+No,Yes,Good,None,7
+No,Yes,Not sure,None,1
+No,Yes,Poor,1-2 lectures,3
+No,Yes,Poor,3-5 lectures,7
+No,Yes,Poor,6+ lectures,2
+No,Yes,Poor,None,5
+No,Yes,Poor,Not sure,1
+Sometimes,No,Fair,1-2 lectures,2
+Sometimes,No,Fair,None,1
+Sometimes,No,Poor,1-2 lectures,2
+Sometimes,No,Poor,3-5 lectures,1
+Sometimes,Not sure,Fair,1-2 lectures,2
+Sometimes,Not sure,Fair,None,2
+Sometimes,Yes,Fair,1-2 lectures,1
+Sometimes,Yes,Fair,3-5 lectures,3
+Sometimes,Yes,Fair,None,3
+Sometimes,Yes,Good,1-2 lectures,1
+Sometimes,Yes,Good,3-5 lectures,1
+Sometimes,Yes,Good,None,1
+Sometimes,Yes,Not sure,Not sure,1
+Sometimes,Yes,Poor,1-2 lectures,1
+"Yes, every night",No,Fair,3-5 lectures,1
+"Yes, every night",No,Good,6+ lectures,1
+"Yes, every night",No,Poor,3-5 lectures,1
+"Yes, every night",No,Poor,6+ lectures,3
+"Yes, every night",Not sure,Fair,1-2 lectures,1
+"Yes, every night",Not sure,Fair,3-5 lectures,1
+"Yes, every night",Not sure,Good,Not sure,1
+"Yes, every night",Not sure,Poor,1-2 lectures,1
+"Yes, every night",Not sure,Poor,3-5 lectures,1
+"Yes, every night",Yes,Fair,1-2 lectures,1
+"Yes, every night",Yes,Fair,None,1
+"Yes, every night",Yes,Good,1-2 lectures,1
+"Yes, every night",Yes,Good,None,3
+"Yes, every night",Yes,Poor,3-5 lectures,1

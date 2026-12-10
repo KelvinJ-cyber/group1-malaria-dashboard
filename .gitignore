@@ -1,0 +1,15 @@
+cat > .gitignore << 'EOF'
+.venv/
+venv/
+__pycache__/
+*.pyc
+private/
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.zip
+*.ipynb
+*.csv
+!data/*.csv
+EOF

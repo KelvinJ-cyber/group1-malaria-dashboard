@@ -1,0 +1,55 @@
+Mosquito_Net,Window_Net,Drainage,Had_Malaria,n
+I do not have a mosquito net,No,Fair,No,2
+I do not have a mosquito net,No,Fair,Yes,3
+I do not have a mosquito net,No,Good,Yes,1
+I do not have a mosquito net,No,Poor,Yes,3
+I do not have a mosquito net,Not sure,Fair,No,2
+I do not have a mosquito net,Not sure,Fair,Yes,2
+I do not have a mosquito net,Not sure,Good,Yes,1
+I do not have a mosquito net,Not sure,Not sure,No,1
+I do not have a mosquito net,Not sure,Poor,Yes,1
+I do not have a mosquito net,Yes,Fair,No,2
+I do not have a mosquito net,Yes,Fair,Yes,3
+I do not have a mosquito net,Yes,Good,Yes,1
+I do not have a mosquito net,Yes,Poor,Yes,1
+No,No,Fair,No,1
+No,No,Fair,Yes,10
+No,No,Good,No,1
+No,No,Good,Yes,3
+No,No,Not sure,Yes,2
+No,No,Poor,No,1
+No,No,Poor,Not sure,1
+No,No,Poor,Yes,6
+No,Not sure,Fair,Yes,2
+No,Not sure,Good,No,1
+No,Not sure,Not sure,Yes,2
+No,Not sure,Poor,Yes,2
+No,Yes,Fair,No,6
+No,Yes,Fair,Not sure,1
+No,Yes,Fair,Yes,13
+No,Yes,Good,No,7
+No,Yes,Good,Yes,9
+No,Yes,Not sure,No,1
+No,Yes,Poor,Yes,18
+Sometimes,No,Fair,No,1
+Sometimes,No,Fair,Yes,2
+Sometimes,No,Poor,Yes,3
+Sometimes,Not sure,Fair,No,1
+Sometimes,Not sure,Fair,Yes,3
+Sometimes,Yes,Fair,No,3
+Sometimes,Yes,Fair,Yes,4
+Sometimes,Yes,Good,No,1
+Sometimes,Yes,Good,Yes,2
+Sometimes,Yes,Not sure,Not sure,1
+Sometimes,Yes,Poor,Yes,1
+"Yes, every night",No,Fair,Yes,1
+"Yes, every night",No,Good,Yes,1
+"Yes, every night",No,Poor,Yes,4
+"Yes, every night",Not sure,Fair,Yes,2
+"Yes, every night",Not sure,Good,Not sure,1
+"Yes, every night",Not sure,Poor,Yes,2
+"Yes, every night",Yes,Fair,No,1
+"Yes, every night",Yes,Fair,Yes,1
+"Yes, every night",Yes,Good,No,3
+"Yes, every night",Yes,Good,Yes,1
+"Yes, every night",Yes,Poor,Yes,1
